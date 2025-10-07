@@ -1,0 +1,47 @@
+﻿@using System.Globalization
+@model List<ProductApp.Models.Product>
+
+<h2>All Products</h2>
+
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price (₹)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>₹@item.Price.ToString("N2", new CultureInfo("hi-IN"))</td>
+                <td>
+                    <form asp-controller="Product" asp-action="DisplayProductById" method="get" style="display:inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit">View</button>
+                    </form>
+
+                    <form asp-controller="Product" asp-action="UpdateProductPrice" method="get" style="display:inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit">Update</button>
+                    </form>
+
+                    <form asp-controller="Product" asp-action="DeleteProduct" method="post" style="display:inline;"
+                          onsubmit="return confirm('Are you sure you want to delete this product?');">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" style="background-color: red; color: white;">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+<form asp-controller="Product" asp-action="AddNewProduct" method="get">
+    <button type="submit">Add New Product</button>
+</form>

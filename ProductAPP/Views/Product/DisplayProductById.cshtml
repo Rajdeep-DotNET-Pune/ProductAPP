@@ -1,0 +1,10 @@
+﻿@model ProductApp.Models.Product
+
+<h2>Product Details</h2>
+<p><strong>ID:</strong> @Model.Id</p>
+<p><strong>Name:</strong> @Model.Name</p>
+<p><strong>Price:</strong> ₹@Model.Price.ToString("N2", new System.Globalization.CultureInfo("hi-IN"))</p>
+
+<form asp-action="Index" method="get">
+    <button type="submit">Back to Home</button>
+</form>
